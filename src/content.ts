@@ -1,16 +1,15 @@
 export const siteContent = {
   brand: 'Cat Car Care',
   location: 'Sacramento, California',
-  phone: null as string | null,
-  email: null as string | null,
+  phone: '(310) 853-2304',
+  email: 'CatCarCareAlex@gmail.com',
   bookingUrl: null as string | null,
   serviceArea: 'Sacramento area — detailed coverage coming soon',
   hours: 'Hours to be confirmed',
   services: [
-    { name: 'Exterior care', icon: 'shine', description: 'A proposed service category for thoughtful cleaning and care of exterior surfaces.', status: 'Inclusions and pricing coming soon' },
-    { name: 'Interior care', icon: 'seat', description: 'A proposed service category focused on the cabin, touchpoints, and everyday buildup.', status: 'Inclusions and pricing coming soon' },
-    { name: 'Complete detail', icon: 'complete', description: 'A proposed combined option for vehicles that need attention inside and out.', status: 'Package details coming soon' },
-    { name: 'Maintenance care', icon: 'gauge', description: 'A proposed upkeep option for vehicles after an initial detail.', status: 'Availability to be confirmed' },
+    { name: 'Exterior Detail', icon: 'shine', description: 'Hand wash, wheels and tires, door jambs, glass, and a wax or sealant finish.', status: 'From $149 · View details' },
+    { name: 'Interior Detail', icon: 'seat', description: 'Vacuuming, surfaces, dashboard and trim, crevices, and interior glass.', status: 'From $179 · View details' },
+    { name: 'Full Detail', icon: 'complete', description: 'Complete exterior and interior care in one coordinated service.', status: 'From $279 · View details' },
   ],
   faqs: [
     { q: 'What do you need at the appointment?', a: 'Access to water, power, and a suitable work area may depend on the selected service. Final requirements will be confirmed before booking.' },

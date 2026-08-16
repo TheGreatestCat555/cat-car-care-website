@@ -1,15 +1,34 @@
-# Cat Car Care website
+# Cat Car Care
 
-A responsive first-version marketing site for a proposed Sacramento-area mobile automotive detailing business. The visual system, mascot, services, and operational copy are deliberately reversible pending business approval.
+Cat Car Care is an interactive automotive-detailing experience. The repository is intentionally being built from architecture outward: the customer-facing site, background world, cat character, business systems, and internal lab remain separate as the project grows.
 
-## Run locally
+`ARCHITECTURE.md` is the source of truth for implementation decisions. Read it before adding a complex feature or changing a module boundary.
+
+## Current scope
+
+This repository currently contains:
+
+- a Vite + React + TypeScript application;
+- the existing marketing-page prototype;
+- a minimal `/lab` route for isolated development and QA;
+- centralized CSS design and motion tokens;
+- initial contracts for scenes, quality modes, and the cat state machine;
+- lint, type-check, and production-build commands.
+
+The full animated garage, floor scenes, reward engine, booking backend, and advanced cat behavior are intentionally not implemented yet.
+
+## Local development
+
+Requirements: Node.js 20+ and pnpm.
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Production checks:
+Open the main experience at `/` and the internal laboratory at `/lab`.
+
+Before committing:
 
 ```bash
 pnpm lint
@@ -17,21 +36,31 @@ pnpm typecheck
 pnpm build
 ```
 
-## Edit business content
+## Project map
 
-The primary editable source is `src/content.ts`. Update contact details, booking URL, market, hours, service-area wording, services, package status, and FAQ answers there. Do not publish invented information.
+```text
+src/
+├── app/                  # Composition and routing
+├── experience/
+│   ├── foreground/       # Customer-facing UI and interaction
+│   └── background/       # Garage/world presentation
+├── characters/cat/       # Cat model, states, behavior, sensors
+├── systems/              # Cross-feature orchestration and business logic
+├── lab/                  # Isolated development and QA surfaces
+├── assets/               # Shared source-controlled assets
+└── styles/               # Shared design tokens
+tests/                    # Cross-cutting automated verification
+docs/                     # Documentation index and decision records
+```
 
-Page-level positioning copy and form fields are in `src/App.tsx`. Design tokens, layout, and animation are in `src/styles.css`. The replaceable workshop/mascot concept is isolated in `src/Workshop.tsx`.
+Folders are added only when they contain real code. The future map belongs in `ARCHITECTURE.md`, not as hundreds of empty placeholders.
 
-Before launch, replace the placeholder origin in `public/robots.txt` and `public/sitemap.xml`, add an approved canonical URL and social preview image, connect the form to an approved secure provider/backend, add approved privacy/terms pages, and confirm all operational content.
+Documentation starts at [`docs/README.md`](docs/README.md). Testing ownership
+is described in [`tests/README.md`](tests/README.md), and asset placement rules
+live in [`src/assets/README.md`](src/assets/README.md).
 
-## Open decisions
+## Business content and launch safety
 
-- Final logo, mascot artwork, and brand colors
-- Final service/package names, inclusions, pricing, and availability
-- Phone, email, booking link, social links, and operating hours
-- Service radius and water/power/site requirements
-- Timing, weather, cancellation, and other customer policies
-- Form provider, data handling, legal copy, analytics, and domain
+Editable operational content currently lives in `src/content.ts`. Do not publish invented contact, pricing, availability, policy, or service-area information.
 
-No analytics, cookies, payments, customer-data storage, or third-party booking services are included.
+Before launch, confirm all business details, connect the inquiry form to an approved secure provider/backend, add privacy and terms pages, replace placeholder sitemap/robots origins, and decide on analytics and data retention. No payments, customer-data storage, analytics, or production booking service are included today.
