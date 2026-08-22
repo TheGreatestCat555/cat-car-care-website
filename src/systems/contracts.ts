@@ -1,6 +1,19 @@
 export const qualityModes = ['FULL', 'STANDARD', 'LITE'] as const
 export type QualityMode = (typeof qualityModes)[number]
 
+export const introPhases = [
+  'DARK',
+  'LOGO',
+  'EYES',
+  'PARKING_LIGHTS',
+  'UNDERGLOW',
+  'GARAGE_LIGHTS',
+  'WALL_NEON',
+  'UI',
+  'READY',
+] as const
+export type IntroPhase = (typeof introPhases)[number]
+
 export type SceneId =
   | 'home'
   | 'exterior-wash'

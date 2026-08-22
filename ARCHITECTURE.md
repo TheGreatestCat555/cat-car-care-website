@@ -134,6 +134,8 @@ The performance system exposes three modes:
 
 Quality selection must respect reduced-motion preferences and device capability. It must be observable in the lab and debug mode.
 
+The accepted opening-scene behavior, lighting order and character likeness workflow are defined in `docs/SCENE_SEQUENCE.md`. That document supersedes older mockup-specific intro timing while preserving the boundaries in this architecture.
+
 ## 7. Lab and debug mode
 
 `/lab` is an internal development surface, not a customer page. It grows alongside real systems and provides deterministic controls for foreground components, backgrounds, cat states/animations, reward UI, particles, transitions, responsive behavior, and performance.
