@@ -21,11 +21,13 @@ Priority: replaces earlier intro timing and visibility decisions
 7. The green wall sign ignites and casts a soft green contribution onto the nearby wall and objects.
 8. Only after the lighting sequence is complete do the remaining foreground elements appear: Book Now, service-area line, headline, supporting copy, prices and three service cards. They rise slightly, sharpen from blur and use small staggered delays.
 
-Reduced motion skips the timed performance and renders the final usable state immediately.
+The target duration from the first black frame to usable final UI is 2.0–2.5 seconds. The timing may be tuned in `/lab`, but the order above does not change. A click, tap, Enter, Space or Escape during the intro completes the sequence immediately without replaying intermediate phases. The first gesture used to skip must not accidentally activate a control that was still hidden. Reduced motion skips the timed performance and renders the final usable state immediately.
 
 ## Character ownership
 
 The cat is a separate character under `src/characters/cat`. Its model, state and behavior must not be baked into the garage image. Scene systems provide typed environment/phase input; the cat owns blinking, gaze, pose and future movement.
+
+The accepted post-intro character loop, pointer-interest rules and future pounce are specified in [`CAT_BEHAVIOR.md`](CAT_BEHAVIOR.md).
 
 ## Cat reference profile
 

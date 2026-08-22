@@ -13,5 +13,8 @@ explained clearly in one of those files. Suitable future documents include
 architecture decision records, deployment runbooks, data-handling policy, and
 subsystem specifications.
 
+- [`SCENE_SEQUENCE.md`](SCENE_SEQUENCE.md) — accepted opening light and UI sequence.
+- [`CAT_BEHAVIOR.md`](CAT_BEHAVIOR.md) — staged cat likeness, idle, pointer-interest and pounce behavior.
+
 Do not duplicate the project architecture in multiple documents. Link to the
 authoritative section instead.
