@@ -3,11 +3,16 @@ import { useRef } from 'react'
 import * as THREE from 'three'
 import type { IntroPhase } from '../../systems/contracts'
 
-interface CatModel3DProps { phase: IntroPhase }
+interface CatModel3DProps {
+  phase: IntroPhase
+  position?: [number, number, number]
+  rotation?: [number, number, number]
+  scale?: number
+}
 
 const phaseOrder: IntroPhase[] = ['DARK', 'LOGO', 'EYES', 'PARKING_LIGHTS', 'UNDERGLOW', 'GARAGE_LIGHTS', 'WALL_NEON', 'UI', 'READY']
 
-export function CatModel3D({ phase }: CatModel3DProps) {
+export function CatModel3D({ phase, position = [-3.1, -.95, .7], rotation = [0, .3, 0], scale = .82 }: CatModel3DProps) {
   const eyes = useRef<THREE.Group>(null)
   const head = useRef<THREE.Group>(null)
   const awake = phaseOrder.indexOf(phase) >= phaseOrder.indexOf('EYES')
@@ -21,7 +26,7 @@ export function CatModel3D({ phase }: CatModel3DProps) {
     head.current.rotation.x = THREE.MathUtils.lerp(head.current.rotation.x, awake ? -pointer.y * .06 : 0, .025)
   })
 
-  return <group position={[-3.1, -.95, .7]} rotation={[0, .3, 0]} scale={.82}>
+  return <group position={position} rotation={rotation} scale={scale}>
     <mesh castShadow position={[0, .62, 0]} scale={[.72, 1.08, .68]}>
       <sphereGeometry args={[1, 32, 24]} />
       <meshStandardMaterial color="#36393a" roughness={.92} />

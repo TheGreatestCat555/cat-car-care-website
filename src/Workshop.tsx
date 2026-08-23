@@ -7,7 +7,7 @@ interface WorkshopProps { phase: IntroPhase }
 
 export function Workshop({ phase }: WorkshopProps) {
   return <div className="workshop workshop-3d" aria-hidden="true">
-    <Canvas dpr={[1, 1.6]} camera={{ position: [0, 2.8, 11], fov: 42 }} gl={{ antialias: true, alpha: false }} onCreated={({ gl }) => { gl.toneMappingExposure = 1.35 }} shadows>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 2.7, 11.8], fov: 43 }} gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }} onCreated={({ gl }) => { gl.toneMappingExposure = 1.25 }} shadows>
       <color attach="background" args={['#010202']} />
       <fog attach="fog" args={['#010202', 9, 24]} />
       <Suspense fallback={null}><WorkshopWorld phase={phase} /></Suspense>

@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react'
 import type { IntroPhase } from './contracts'
 
 const sequence: Array<[IntroPhase, number]> = [
-  ['LOGO', 220],
-  ['EYES', 1150],
-  ['PARKING_LIGHTS', 2750],
-  ['UNDERGLOW', 2950],
-  ['GARAGE_LIGHTS', 3350],
-  ['WALL_NEON', 3800],
-  ['UI', 4800],
-  ['READY', 5700],
+  ['LOGO', 80],
+  ['EYES', 450],
+  ['PARKING_LIGHTS', 950],
+  ['UNDERGLOW', 1100],
+  ['GARAGE_LIGHTS', 1400],
+  ['WALL_NEON', 1750],
+  ['UI', 2100],
+  ['READY', 2450],
 ]
 
 export function useIntroSequence() {
